@@ -2,7 +2,7 @@
 
 相手の名前を、ひと目ずつ毛糸で編んで届ける Web 年賀状。アプリもアカウントも不要で、URL を開くだけで約 40 秒の映像が始まります。
 
-（黒と金の映像版「NEW YEAR 2027」とは別の作品です。コードも音楽も共有していません）
+（黒と金の映像版「NEW YEAR 2027」とは別の作品です。絵・音楽・画面は新しく作り、名前の扱い・共有・音の再生の処理だけを引き継いでいます）
 
 ## 流れ
 
@@ -55,7 +55,7 @@ npm run e2e        # ブラウザでの通し検証（Playwright が必要）
 | `src/knit/lettering.ts` | 名前を目の集まりにする。縦・横・改行から一番大きく編める形を選ぶ |
 | `src/knit/timeline.ts` `src/copy.ts` | 台本の時刻と、画面に出る言葉 |
 | `src/director.ts` | 音の時計に合わせて全体を進める |
-| `tools/music/score.py` | 楽譜と演奏。`film` `ambient` `open` を書き出す |
+| `tools/music/score.py` | 楽譜と演奏。`film` `ambient` `open` を書き出す（CC0 音源の VCSL・VSCO 2 CE が別に必要。完成した mp3 は同梱） |
 | `tools/build_fonts.py` | 文言を変えたら実行（小さな書体を作り直す） |
 | `tools/dev/render_assets.cjs` | 共有画像とアイコンを作り直す |
 
