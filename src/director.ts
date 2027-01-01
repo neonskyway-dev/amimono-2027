@@ -202,8 +202,9 @@ export class Director {
   private slot() {
     const r = document.querySelector('.slot')?.getBoundingClientRect();
     if (!r || r.width < 20 || r.height < 20) return null;
-    // 名前が長いほど目を細かくする
-    const dense = Math.min(1.5, Math.max(1, ((this.tag?.name.length ?? 0) - 5) / 12 + 1)), cols = Math.round(Math.min(150, Math.max(48, (r.width / r.height) * 50) * dense * (r.height < 120 ? 0.8 : 1))), s = r.width / cols;
+    // 名前が長いほど、画数の多い漢字ほど、目を細かくする
+    const name = this.tag?.name ?? '', kanji = (name.match(/\p{Script=Han}/gu) ?? []).length;
+    const dense = Math.min(1.65, Math.max(1, (name.length - 5) / 12 + 1, kanji ? 1.22 + kanji * 0.07 : 1)), cols = Math.round(Math.min(150, Math.max(48, (r.width / r.height) * 50) * dense * (r.height < 120 ? 0.8 : 1))), s = r.width / cols;
     return { x: r.left, y: r.top, s, cols, rows: Math.max(20, Math.floor(r.height / (s * ROW))) };
   }
 
